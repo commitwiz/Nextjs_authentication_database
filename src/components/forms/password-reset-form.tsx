@@ -93,14 +93,6 @@ export function PasswordResetForm() {
           )}
           <span className="sr-only">Continue resetting password</span>
         </Button>
-
-        <Link
-          aria-label="Back to the sign in page"
-          href="/signin"
-          className={buttonVariants({ variant: "secondary" })}
-        >
-          Cancel
-        </Link>
       </form>
     </Form>
   )

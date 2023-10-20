@@ -1,6 +1,8 @@
 import { type Metadata } from "next"
+import Link from "next/link"
 import { env } from "@/env.mjs"
 
+import { buttonVariants } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -13,7 +15,7 @@ import { PasswordResetForm } from "@/components/forms/password-reset-form"
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_APP_URL),
   title: "Password Reset",
-  description: "Provide an email to receive a password reset link",
+  description: "Provide your email address to receive a reset link",
 }
 
 export default function PasswordReset() {
@@ -26,8 +28,15 @@ export default function PasswordReset() {
             Enter your email to receive a reset link
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="grid gap-2">
           <PasswordResetForm />
+          <Link
+            aria-label="Back to the sign in page"
+            href="/signin"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Cancel
+          </Link>
         </CardContent>
       </Card>
     </div>
