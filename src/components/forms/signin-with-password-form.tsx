@@ -54,7 +54,7 @@ export function SignInWithPasswordForm() {
         }
       } catch (error) {
         toast.error("Something went wrong. Try again")
-        console.log(error)
+        console.error(error)
       }
     })
   }
